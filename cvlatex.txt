@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+%------------------------------------------------------------
+% moderncv setup (recommended order: color BEFORE style)
+%------------------------------------------------------------
+\moderncvcolor{blue}
+\moderncvstyle{banking}
+% Optional style fine-tuning (banking supports these options)
+% \moderncvstyle[center,fullrules,details,symbols]{banking}
+
+% Font family (sans is already selected via class option, but keeping is fine)
+\renewcommand{\familydefault}{\sfdefault}
+
+% Page geometry
+\usepackage[scale=0.85]{geometry}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{ifthen}
+%------------------------------------------------------------
+% Personal data
+%------------------------------------------------------------
+\name{Liang}{Lee}
+\email{liang.lee@tu-darmstadt.de}
+% \homepage{liangleetw.github.io}
+\social[github]{liangleeTW}
+\extrainfo{%
+\href{https://hmc-lab.com/}{hmc-lab.com} 
+% \quad | \quad
+% \href{https://bsky.app/profile/liang-lee.bsky.social}{@liang-lee.bsky.social}
+}
+% Consider adding:
+% \social[googlescholar]{<your-scholar-id>}
+
+
+
+\begin{document}
+\makecvtitle
+\pagestyle{fancy}
+\fancyhf{} % clear header/footer
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% \fancyfoot[R]{%
+%   \ifthenelse{\equal{\thepage}{\pageref{LastPage}}}{\addressfont\color{gray}Last updated: \today}{}%
+% }
+
+%------------------------------------------------------------
+\section{Profile}
+\cvitem{}{PhD student in Computational Cognitive Science at TU Darmstadt’s Human and Machine Cognition Lab, supervised by Prof. Charley Wu. My research studies how human and artificial agents combine partial information and complementary knowledge in dyadic collaboration using probabilistic and computational models.}
+
+%------------------------------------------------------------
+\section{Education}
+\cventry
+{2026--Present}
+{PhD student, Computational Cognitive Science (Human and Machine Cognition Lab)}
+{TU Darmstadt}
+{Darmstadt, Germany}
+{}
+{\begin{minipage}[t]{\linewidth}
+\textbf{Supervisor:} Prof. Charley M Wu
+\end{minipage}}
+\vspace{0.3em}
+
+\cventry
+{2019--2022}
+{Master of Education, Cognition and Science Learning, Institute of Education}
+{National Yang Ming Chiao Tung University}
+{Hsinchu, Taiwan}
+{}
+{\begin{minipage}[t]{\linewidth}
+\textit{Program of Big Data Analysis (Institute of Statistics \& Institute of Data Science and Engineering)}\\
+\textbf{Supervisor:} Prof. Hsiao-Ching She\\
+\textbf{Thesis:} Using eye movement data and deep learning to predict response accuracy in digital science content
+\end{minipage}}
+\vspace{0.3em}
+
+\cventry
+{2014--2019}
+{Bachelor of Science, Department of Electrophysics}
+{National Yang Ming Chiao Tung University}
+{Hsinchu, Taiwan}
+{}
+{K--12 Science Teacher Education Course (Natural Sciences; Physics specialization)}
+
+%------------------------------------------------------------
+\section{Research Experience}
+\cventry
+{2026--Present}
+{PhD Researcher}
+{Human and Machine Cognition Lab, TU Darmstadt; hessian.AI}
+{Darmstadt, Germany}
+{}
+{\begin{minipage}[t]{\linewidth}
+\begin{itemize}
+  \item Study how individuals combine partial information and complementary knowledge in dyadic interaction.
+\end{itemize}
+\end{minipage}}
+\vspace{0.3em}
+
+\cventry
+{2024--2026}
+{Predoctoral Research Training, Institute of Neuroscience}
+{National Yang Ming Chiao Tung University}
+{Taipei, Taiwan}
+{}
+{\begin{minipage}[t]{\linewidth}
+\textbf{Supervisors:} Prof. Ching-Po Lin; Prof. Li-Hung Chang
+\begin{itemize}
+  \item Conducted research on sensorimotor adaptation, designing behavioral experiments and analyzing how sensory context reshapes proprioceptive uncertainty and subsequent error-based learning.
+  \item Contributed to a peer-reviewed CogSci 2026 paper accepted for oral presentation, using hierarchical Bayesian state-space models, MCMC estimation, and simulation-based validation to investigate adaptation under uncertainty.
+\end{itemize}
+\end{minipage}}
+
+%------------------------------------------------------------
+\section{Publications}
+
+\cvitem{In press}{\textbf{Liang Lee}*, Valerii Chirkov*, Shen Tian, Charley M. Wu, Alexandra Witt. \textit{Trust Issues: Social Learning Under Misaligned Goals}. Proceedings of the 48th Annual Meeting of the Cognitive Science Society (CogSci 2026). Poster presentation. (*equal contribution)}
+
+\cvitem{In press}{Yi-Zhen Xu, \textbf{Liang Lee}, Shang-Hua N. Lin, Yi-Cheng Lin, Ching-Po Lin, Li-Hung Chang. \textit{Prior Sensory Tuning Orients Error Processing During Sensorimotor Adaptation}. Proceedings of the 48th Annual Meeting of the Cognitive Science Society (CogSci 2026). Oral presentation.}
+
+\cvitem{Under review}{\textbf{Liang Lee}, Meng-Jun Cheng, Por-Chi Kao, Ping-Tzyy Jung, Hsiao-Ching She. \textit{Enhancing students’ computer-based science assessment performance with deep learning models trained on eye-tracking data}.}
+
+% If you later want BibTeX-style publication management, moderncv supports basic BibTeX but not BibLaTeX.
+% (See user guide notes.)
+
+%------------------------------------------------------------
+\section{Awards}
+
+\cvitem{2025}{\textbf{High Distinction Award}, Excellent Student Paper Competition, Taiwan Society of Cognitive Neuroscience Annual Meeting.}
+%------------------------------------------------------------
+% \newpage
+%------------------------------------------------------------
+\section{Conferences}
+
+\cvitem{2025}{\textbf{Liang Lee}, Yi-Zhen Hsu, Shang-Hua N. Lin, Ching-Po Lin, Li-Hung Chang. \textit{Investigating Implicit and Explicit Motor Adaptation Using an Explainable Deep Learning Approach}. Taiwan Society of Cognitive Neuroscience Annual Meeting.}
+
+\cvitem{2024}{Ken-Zen Chen \& \textbf{Liang Lee}. \textit{Implementing Large Language Models for Student Essay Assessment in MOOCs: Exploring Effectiveness of Prompt Engineering Methods}. Open Education Global Conference.}
+
+\cvitem{2021}{Yin-Fung Luk, Ken-Zen Chen, \textbf{Liang Lee}. \textit{Discussion Forum Text Classification in Online Courses Assisted with BERT}. Taiwan Association for Educational Communications and Technology Conference.}
+%------------------------------------------------------------
+\section{Engineering Experience}
+\cventry
+{2024--2026}
+{AI Researcher}
+{Digital Transformation Project -- AI-Driven Teaching and Learning Group, NYCU}
+{Hsinchu, Taiwan}
+{}
+{\begin{minipage}[t]{\linewidth}
+% \vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item Fine-tuned large language models for AI tutor applications.
+  \item Implemented personalized feedback mechanisms based on learner inputs.
+  \item Designed and integrated adaptive testing modules for tailored assessments.
+  \item Developed avatar-based teaching systems with interactive visual interfaces.
+\end{itemize}
+\end{minipage}}
+
+\cventry
+{2022--2024}
+{Software Engineer}
+{Higher Education Resources for Openness, NYCU}
+{Hsinchu, Taiwan}
+{}
+{\begin{minipage}[t]{\linewidth}
+% \vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item Developed LLM-based AI tutor and assessment tools.
+  \item Analyzed large-scale learning data for behavior outcomes and decision-making.
+  \item Investigated learning effectiveness in MOOCs.
+\end{itemize}
+\end{minipage}}
+%------------------------------------------------------------
+\section{Grants \& Scholarships}
+
+\cvitem{2024--2026}{Ministry of Education (MOE) PhD Scholarship (NYCU).}
+\cvitem{2024}{Ministry of Science and Technology (MOST) Subsidy (OEGlobal 2024 Conference).}
+
+%------------------------------------------------------------
+\section{Skills}
+
+\cvitem{Programming}{Python, R, MATLAB, Arduino}
+\cvitem{Modeling}{Gaussian process models, hierarchical Bayesian modeling, state-space modeling}
+\cvitem{Evaluation}{MCMC estimation, simulation-based validation, model comparison}
+\cvitem{Machine Learning}{PyTorch, explainable/interpretable AI, LLMs}
+\cvitem{Languages}{Mandarin (native), English (fluent), German (basic)}
+
+\end{document}
