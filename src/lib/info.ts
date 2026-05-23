@@ -281,6 +281,7 @@ const commands = {
     contact: "Display contact information",
     social: "Show social media links",
     resume: "Download resume/CV",
+    personal: "Open academic blog and photography page",
     clear: "Clear terminal screen",
     ls: "List portfolio commands",
     pwd: "Print working directory (shows current section)",

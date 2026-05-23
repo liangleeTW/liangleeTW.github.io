@@ -27,7 +27,7 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
     const typingSpeed = 50;
     const username = "lianglee";
     const prompt = `${username}@portfolio`;
-    const portfolioCommands = ["about", "education", "experience", "publications", "conferences", "resume"];
+    const portfolioCommands = ["about", "education", "experience", "publications", "conferences", "resume", "personal"];
     const terminalCommands = ["help", "clear", "ls", "pwd", "whoami", "date", "echo", "banner", "history"];
     const visibleCommands = [...portfolioCommands, ...terminalCommands];
 
@@ -154,6 +154,12 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
                 break;
             case 'resume':
                 output = renderResume();
+                break;
+            case 'personal':
+                output = <span className="text-green-400">Opening personal site...</span>;
+                window.setTimeout(() => {
+                    window.location.assign(`${import.meta.env.BASE_URL}personal/`);
+                }, 250);
                 break;
             case 'history':
                 output = renderHistory();
