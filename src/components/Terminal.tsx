@@ -383,6 +383,26 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
         </div>
     );
 
+    const renderExperienceDescription = (desc: (typeof experiences)[number]["description"][number]) => {
+        if (typeof desc === "string") return desc;
+
+        return desc.map((part, index) => {
+            if (part.type === "text") return <React.Fragment key={index}>{part.value}</React.Fragment>;
+
+            return (
+                <a
+                    key={index}
+                    href={part.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 underline decoration-blue-400/50"
+                >
+                    {part.label}
+                </a>
+            );
+        });
+    };
+
     const renderExperience = () => (
         <div className="space-y-6">
             {(["Research", "Engineering"] as const).map((category) => (
@@ -406,7 +426,7 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
                                 {exp.description.map((desc, i) => (
                                     <li key={i} className="flex">
                                         <span className="text-green-400 mr-2">-</span>
-                                        <span>{desc}</span>
+                                        <span>{renderExperienceDescription(desc)}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -424,6 +444,17 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
         </div>
     );
 
+    const renderAuthors = (authors: string) => {
+        const name = personalInfo.name;
+
+        return authors.split(name).map((part, index, parts) => (
+            <React.Fragment key={index}>
+                {part}
+                {index < parts.length - 1 && <strong className="font-semibold text-zinc-100">{name}</strong>}
+            </React.Fragment>
+        ));
+    };
+
     const renderPublications = () => (
         <div className="space-y-4">
             <div className="text-green-400 font-semibold">Publications</div>
@@ -433,7 +464,7 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
                         <span className="text-blue-400 font-medium">[{index + 1}] {publication.title}</span>
                         <span className="text-yellow-400 sm:text-right">{publication.status}</span>
                     </div>
-                    <div className="text-zinc-300">{publication.authors}</div>
+                    <div className="text-zinc-300">{renderAuthors(publication.authors)}</div>
                     {publication.venue && <div className="text-zinc-400 italic">{publication.venue}</div>}
                     {publication.presentation && <div className="text-zinc-500">{publication.presentation}</div>}
                 </div>
@@ -449,7 +480,7 @@ const Terminal: React.FC<TerminalProps> = ({ className = "" }) => {
                     <span className="text-yellow-400">{conference.year}</span>
                     <div className="space-y-1">
                         <div className="text-blue-400 font-medium">{conference.title}</div>
-                        <div className="text-zinc-300">{conference.authors}</div>
+                        <div className="text-zinc-300">{renderAuthors(conference.authors)}</div>
                         <div className="text-zinc-400 italic">{conference.venue}</div>
                         {conference.note && <div className="text-yellow-400">{conference.note}</div>}
                     </div>

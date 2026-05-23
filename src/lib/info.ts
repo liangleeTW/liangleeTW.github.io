@@ -1,3 +1,9 @@
+type TextPart =
+    | { type: "text"; value: string }
+    | { type: "link"; label: string; url: string };
+
+type ExperienceDescription = string | TextPart[];
+
 interface Project {
     name: string;
     description: string;
@@ -20,7 +26,7 @@ interface Experience {
     company: string;
     duration: string;
     location: string;
-    description: string[];
+    description: ExperienceDescription[];
     technologies: string[];
 }
 
@@ -55,8 +61,7 @@ interface Conference {
 }
 
 type BioPart =
-    | { type: "text"; value: string }
-    | { type: "link"; label: string; url: string }
+    | TextPart
     | { type: "image"; src: string; alt: string; url?: string };
 
 const personalInfo = {
@@ -168,7 +173,12 @@ const experiences: Experience[] = [
         description: [
             "Developed LLM-based AI tutor and assessment tools.",
             "Analyzed large-scale learning data for behavior outcomes and decision-making.",
-            "Investigated learning effectiveness in MOOCs."
+            "Investigated learning effectiveness in MOOCs.",
+            [
+                { type: "text", value: "Contributed to " },
+                { type: "link", label: "ewant", url: "https://www.ewant.org/" },
+                { type: "text", value: ", a MOOC platform serving 660,000 users and hosting over 5,000 courses from more than 100 universities." }
+            ]
         ],
         technologies: ["MOOCs", "Assessment tools", "Learning data", "Prompt engineering"]
     }
@@ -197,6 +207,20 @@ const publications: Publication[] = [
 ];
 
 const conferences: Conference[] = [
+    {
+        year: "2026",
+        authors: "Liang Lee*, Valerii Chirkov*, Shen Tian, Charley M. Wu, Alexandra Witt (*equal contribution)",
+        title: "Trust Issues: Social Learning Under Misaligned Goals",
+        venue: "Proceedings of the 48th Annual Meeting of the Cognitive Science Society (CogSci 2026)",
+        note: "accepted as a poster"
+    },
+    {
+        year: "2026",
+        authors: "Yi-Zhen Xu, Liang Lee, Shang-Hua N. Lin, Yi-Cheng Lin, Ching-Po Lin, Li-Hung Chang",
+        title: "Prior Sensory Tuning Orients Error Processing During Sensorimotor Adaptation",
+        venue: "Proceedings of the 48th Annual Meeting of the Cognitive Science Society (CogSci 2026)",
+        note: "accepted as a talk"
+    },
     {
         year: "2025",
         authors: "Liang Lee, Yi-Zhen Hsu, Shang-Hua N. Lin, Ching-Po Lin, Li-Hung Chang",
@@ -267,5 +291,5 @@ const commands = {
     history: "Show command history"
 };
 
-export type { Project, Skill, Experience, Education, Contact, Publication, Conference, BioPart };
+export type { Project, Skill, Experience, Education, Contact, Publication, Conference, BioPart, TextPart, ExperienceDescription };
 export { personalInfo, skills, projects, experiences, publications, conferences, education, contacts, commands };
